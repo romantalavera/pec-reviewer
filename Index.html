@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PEC Practice</title>
+  <style>
+    body { font: 1.1rem/1.5 system-ui, sans-serif; margin: 0; color: #17332d; }
+    main { max-width: 36rem; margin: 8vh auto; padding: 1.25rem; }
+    button { display: block; width: 100%; padding: 1rem; margin: .75rem 0;
+             font: inherit; text-align: left; border: 1px solid #387463;
+             border-radius: .6rem; background: #eff8f4; color: #17332d; }
+    #feedback { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PEC Practice</h1>
+    <p>Part 1 · 2017 edition</p>
+    <h2>You're reviewing a rooftop solar proposal. Which article would
+        you open first to check the requirements for the PV system?</h2>
+    <button type="button" data-answer="ev">Article 6.25</button>
+    <button type="button" data-answer="pv">Article 6.90</button>
+    <p id="feedback" aria-live="polite"></p>
+  </main>
+  <script>
+    const feedback = document.querySelector("#feedback");
+    for (const button of document.querySelectorAll("[data-answer]")) {
+      button.addEventListener("click", () => {
+        feedback.textContent = button.dataset.answer === "pv"
+          ? "Correct. Article 6.90 covers solar photovoltaic systems."
+          : "Try again. Article 6.25 covers electric vehicle charging systems.";
+      });
+    }
+  </script>
+</body>
+</html>
